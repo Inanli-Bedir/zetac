@@ -2585,14 +2585,11 @@ main.ab > .ab-team:last-child { margin-bottom: 0; padding-bottom: clamp(64px, 8v
   letter-spacing: -0.02em;
 }
 .ab-role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
   margin: 6px 0 12px;
   color: #8a6420;                /* gold ink: readable on the off-white (AA) */
   font-size: 15px;
   line-height: 1.4;
+  text-wrap: balance;           /* long roles break into even lines */
 }
 .ab-bio {
   margin: 0;
@@ -2601,16 +2598,13 @@ main.ab > .ab-team:last-child { margin-bottom: 0; padding-bottom: clamp(64px, 8v
   font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.55;
 }
-/* Unconfirmed copy: small sand tag after the role (remove it once the text is final). */
-.ab-ph {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #ece3d3;
-  color: #5c4a2a;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+.ab-nowrap { white-space: nowrap; }   /* no line break at the hyphens in a role */
+/* Side by side: names, roles and texts share rows, so the texts start level
+   even when only one role needs a second line. */
+@media (min-width: 761px) {
+  .ab-cards { row-gap: 0; }
+  .ab-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 }
-.ab-ph-text { color: #5d636b; }
 @media (max-width: 760px) {
   .ab-cards { grid-template-columns: minmax(0, 1fr); }
   .ab-card { max-width: 480px; }
