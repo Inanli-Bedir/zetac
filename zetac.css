@@ -397,6 +397,40 @@ a:hover .more::after { transform: translateX(5px); }
 .site-header--hero .nav-list a:focus-visible { outline: 2px solid var(--cover-navy); outline-offset: 2px; }
 .site-header--hero .brand:focus-visible { outline-color: var(--cover-gold); }
 
+/* Language switcher "DE | EN" (lang.js): last item in the nav pill, same type as the
+   links. The active language is full navy, the other one muted. */
+.nav-lang .lang-switch { display: flex; align-items: center; }
+.nav-lang button {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--cover-navy);
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 6px;
+  cursor: pointer;
+  opacity: 0.55;
+  text-underline-offset: 5px;
+  transition: opacity 0.2s var(--ease);
+}
+.nav-lang button:hover { opacity: 1; text-decoration-line: underline; }
+.nav-lang button[aria-pressed="true"] { opacity: 1; }
+.nav-lang button:focus-visible { outline: 2px solid var(--cover-navy); outline-offset: 2px; }
+.nav-lang .lang-sep { color: var(--cover-navy); opacity: 0.35; font-size: 13px; }
+
+/* Small tablets: slightly tighter links so DE | EN stays in the pill's single row. */
+@media (min-width: 601px) and (max-width: 720px) {
+  .site-header--hero .nav-list a,
+  .site-header--hero .nav-list .nav-cta a { padding-inline: 9px; }
+  .nav-lang button { padding-inline: 5px; }
+}
+
+/* English visitors: the page stays hidden until lang-en.js has translated it (at most
+   3 s, see lang.js), so the German text never flashes up. */
+html.i18n-pending body { visibility: hidden; }
+
 /* Full-bleed: no outer margin or rounded corners; covers at least the first screen
    and grows if the content needs more room. The padding includes --cover-margin so
    the content stays aligned with the floating header (which uses the same offset). */
@@ -553,6 +587,26 @@ a:hover .more::after { transform: translateX(5px); }
   .site-header--hero .nav-list { flex-wrap: nowrap; gap: 1px; }
   .site-header--hero .nav-list a,
   .site-header--hero .nav-list .nav-cta a { padding: 8px 4.5px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+  /* DE | EN: no room left in the row, so it floats as a small pill of its own just
+     below the right end of the nav pill (same fill and shadow as the nav pill). */
+  .site-header--hero .site-nav { position: relative; inset: auto; }   /* inset: undo the old dropdown offset */
+  .site-header--hero .nav-lang {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--cover-cream);
+  }
+  .page-blank .site-header--hero .nav-lang,
+  .site-header--hero.is-scrolled .nav-lang {
+    background: var(--float-bg);
+    box-shadow: var(--float-ring);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+            backdrop-filter: blur(12px) saturate(1.2);
+  }
+  .nav-lang button { font-size: 12px; padding: 5px 7px; }
+  .nav-lang .lang-sep { font-size: 11px; }
   .cover-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
   .cover-line { white-space: normal; }   /* phones: each statement on its own line(s), wrapping naturally */
   /* Phones: the text spans the full width, so the ribbons' gold highlights run

@@ -83,6 +83,7 @@
 
   // Before/after comparison ([data-compare]): drag with mouse or touch, or use the
   // range input (arrow keys, Home/End, PageUp/PageDown, screen readers).
+  // Its German aria-valuetext is translated by lang.js (pattern in lang-en.js).
   document.querySelectorAll('[data-compare]').forEach(function (frame) {
     var range = frame.querySelector('.compare-range');
     if (!range) return;
@@ -244,14 +245,17 @@
   }
 
   // Contact form ([data-contact-form], contact.html): validated here with German
-  // messages, then sent as JSON to the form's action (same-origin endpoint that mails
+  // messages (lang.js shows them in English when English is active, see lang-en.js),
+  // then sent as JSON to the form's action (same-origin endpoint that mails
   // info@zetac.de). Errors are shown under each field; the status line announces
   // sending / success / failure. A filled-in spam trap is silently "accepted".
   document.querySelectorAll('[data-contact-form]').forEach(function (form) {
     var statusEl = form.querySelector('.kt-status');
     var button = form.querySelector('[type="submit"]');
     var label = button && button.querySelector('.kt-submit-label');
-    var buttonText = label ? label.textContent : '';
+    // German source label (the page may currently show it translated); lang.js
+    // translates it again when it is put back.
+    var buttonText = label ? (window.ZetacI18n ? ZetacI18n.source(label) : label.textContent) : '';
     var tried = false;
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var PHONE_CHARS = /^[0-9+()\/\-.\s]+$/;

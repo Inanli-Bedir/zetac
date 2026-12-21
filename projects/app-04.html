@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Markt- &amp; Verkaufsverwaltung – Projekte – Zetac</title>
   <meta name="description" content="Markt- &amp; Verkaufsverwaltung: Märkte, Produkte und Verkäufe zentral organisieren und verwalten." />
+  <!-- Language (DE | EN): picks the language before the page is drawn; see lang.js. -->
+  <script src="../lang.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
@@ -26,6 +28,7 @@
           <li><a href="../services.html">Leistungen</a></li>
           <li><a href="../about.html">Über uns</a></li>
           <li class="nav-cta"><a href="../contact.html">Kontakt</a></li>
+          <li class="nav-lang"><span class="lang-switch" role="group" aria-label="Sprache"><button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></span></li>
         </ul>
       </nav>
     </div>
@@ -34,7 +37,7 @@
   <!-- App-Projektseite: breadcrumb, title + lead/tags (.pw-head, as projekte-web.html),
        then both real screenshots in full inside phone frames (.pa-*, zetac.css).
        Screenshots: assets/projekte/apps/markt-*-full.webp (852 px, original pixels) + -780.webp; iPhone status bar kept, home indicator cropped; prices blurred in the source. -->
-  <main id="inhalt" class="page-blank-main pw">
+  <main id="inhalt" class="page-blank-main pw" data-i18n-ctx="app">
     <nav class="pw-crumbs" aria-label="Brotkrumen">
       <ol>
         <li><a href="../projekte.html">Projekte</a></li>
@@ -123,6 +126,7 @@
     </div>
   </footer>
 
+  <script src="../lang-en.js" defer></script>
   <script src="../site.js" defer></script>
 </body>
 </html>

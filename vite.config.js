@@ -12,6 +12,8 @@ const staticJsFiles = [
   'portfolio-detail.js',
   'script.js',
   'site.js',
+  'lang.js',
+  'lang-en.js',
 ];
 
 function copyStaticAssets() {

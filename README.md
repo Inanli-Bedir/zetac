@@ -56,6 +56,22 @@ it considers unused (more often when the disk is nearly full). Docker can't trig
 download, so Vite crashes with `Error: EIO: i/o error, read` and the container
 keeps restarting or shows **unhealthy**.
 
+## Languages (DE | EN)
+
+German is the default and the source language: it is written directly in the HTML.
+English translations live in one file, **`lang-en.js`**, as German → English pairs
+(plus a few patterns for labels that scripts build, e.g. "2 von 4: Kasse").
+`lang.js` applies them in the browser: visitors switch with the **DE | EN** buttons in
+the navbar, stay on the same page, and the choice is remembered (localStorage) for
+other pages and later visits. `?lang=en` / `?lang=de` in a URL also selects a language.
+
+- Changing German copy: update the matching key in `lang-en.js` too (German text
+  without an entry is simply shown in German on the English site).
+- New page: add `<script src="lang.js"></script>` in `<head>`,
+  `<script src="lang-en.js" defer></script>` before `site.js`, and the `nav-lang`
+  switcher item from any existing navbar.
+- Brand and product names, personal names and e-mail addresses need no entry.
+
 ## Hero background video
 
 The homepage hero can play a short looping video behind the text. The page is

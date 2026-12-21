@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projekte – Zetac</title>
   <meta name="description" content="Eine Auswahl der Projekte von Zetac." />
+  <!-- Language (DE | EN): picks the language before the page is drawn; see lang.js. -->
+  <script src="lang.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
@@ -27,6 +29,7 @@
           <li><a href="services.html">Leistungen</a></li>
           <li><a href="about.html">Über uns</a></li>
           <li class="nav-cta"><a href="contact.html">Kontakt</a></li>
+          <li class="nav-lang"><span class="lang-switch" role="group" aria-label="Sprache"><button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></span></li>
         </ul>
       </nav>
     </div>
@@ -82,7 +85,7 @@
          blurred in the source screenshots. Script at the end of this file.
          Each card slides in once (left column from the left, right column from the
          right) when its row enters the viewport: site.js [data-reveal], styles in zetac.css. -->
-    <section class="pj-section" id="apps" aria-labelledby="apps-title">
+    <section class="pj-section" id="apps" data-i18n-ctx="app" aria-labelledby="apps-title">
       <h2 class="pj-heading" id="apps-title">Unsere Apps</h2>
       <ul class="pj-apps" data-reveal-stagger="0">
           <li class="pj-app" data-reveal data-reveal-nowait>
@@ -261,7 +264,7 @@
   <!-- Lightbox gallery for the app carousels (one project at a time): full-resolution
        originals, previous/next, counter; Escape, close button or a click beside the image
        closes it; the card's carousel follows the last image viewed. -->
-  <dialog class="pj-lightbox pj-lightbox--gallery pj-app-lightbox" aria-label="Screenshots vergrößert" aria-roledescription="Galerie">
+  <dialog class="pj-lightbox pj-lightbox--gallery pj-app-lightbox" data-i18n-ctx="app" aria-label="Screenshots vergrößert" aria-roledescription="Galerie">
     <button class="pj-lightbox-close" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="pj-nav pj-lb-nav pj-lb-prev" type="button" data-lb-dir="-1" aria-label="Vorheriger Screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
     <figure class="pj-lightbox-figure pj-lb-stage">
@@ -274,6 +277,7 @@
     </div>
   </dialog>
 
+  <script src="lang-en.js" defer></script>
   <script src="site.js" defer></script>
   <script>
     // Onlineshop screenshot carousel: arrow buttons, keyboard (←/→, Home/End), touch swipe;
