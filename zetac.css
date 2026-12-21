@@ -540,11 +540,19 @@ a:hover .more::after { transform: translateX(5px); }
 .cover-action:focus-visible { outline: 2px solid var(--cover-gold); outline-offset: 3px; border-radius: 8px; }
 
 @media (max-width: 600px) {
-  :root { --cover-head: 114px; }   /* brand box + nav pill, stacked */
-  .site-header--hero .wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .site-header--hero.is-scrolled .wrap { padding-block: 10px; gap: 10px; }
+  /* Phones: logo box left, nav pill right, in ONE row (both 40px high, centred).
+     Smaller logo tile, tighter link padding and side margins so all four links fit
+     without wrapping from 360px up; nothing is scaled. */
+  :root { --cover-head: 40px; }
+  .site-header--hero .wrap { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 14px 12px 0; }
+  .site-header--hero.is-scrolled .wrap { padding-block: 8px; }
+  .site-header--hero .brand { flex-shrink: 0; gap: 7px; margin-left: 0; padding: 5px 9px 5px 5px; border-radius: 10px; font-size: 19px; }
+  .site-header--hero .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+  .site-header--hero .brand-mark img { width: 24px; height: 24px; }
+  .site-header--hero .site-nav { flex: 0 0 auto; padding: 3px; border-radius: 10px; }
+  .site-header--hero .nav-list { flex-wrap: nowrap; gap: 1px; }
   .site-header--hero .nav-list a,
-  .site-header--hero .nav-list .nav-cta a { padding-inline: 7px; font-size: 12px; }
+  .site-header--hero .nav-list .nav-cta a { padding: 8px 4.5px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
   .cover-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
   .cover-line { white-space: normal; }   /* phones: each statement on its own line(s), wrapping naturally */
   /* Phones: the text spans the full width, so the ribbons' gold highlights run
@@ -560,7 +568,7 @@ a:hover .more::after { transform: translateX(5px); }
 /* Jump target for "Leistungen entdecken": keep the heading clear of the fixed header. */
 /* Negative margin cancels the section's top padding so the heading lands ~32px under the header. */
 #leistungen { scroll-margin-top: calc(74px + 32px - clamp(56px, 7vw, 112px)); }
-@media (max-width: 600px) { #leistungen { scroll-margin-top: calc(116px + 24px - clamp(56px, 7vw, 112px)); } }
+@media (max-width: 600px) { #leistungen { scroll-margin-top: calc(56px + 24px - clamp(56px, 7vw, 112px)); } }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
